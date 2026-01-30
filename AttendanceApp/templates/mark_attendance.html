@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Mark Attendance</h2>
+
+    <form method="POST">
+        <table>
+            <tr>
+                <th>Roll</th>
+                <th>Name</th>
+                <th>Status</th>
+            </tr>
+            {% for s in students %}
+            <tr>
+                <td>{{ s[0] }}</td>
+                <td>{{ s[1] }}</td>
+                <td>
+                    <input type="radio" name="{{ s[0] }}" value="Present" required> Present
+                    <input type="radio" name="{{ s[0] }}" value="Absent"> Absent
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <br>
+        <button>Submit Attendance</button>
+    </form>
+
+    <br><a href="/">Back</a>
+</div>
+</body>
+</html>
